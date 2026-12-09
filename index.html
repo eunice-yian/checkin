@@ -263,7 +263,7 @@ async function renderOnline(me, notice = pendingNote()) {
   $app.querySelectorAll('button.tap').forEach(b => b.onclick = () => {
     const c = r.courses[Number(b.dataset.i)];
     if (c.phase === 'OUT' && c.beforeEnd &&
-        !confirm(`現在還沒到表定下課時間（${c.end}）。\n確定要簽退嗎？提早簽退會列入稽核。`)) return;
+        !confirm('確定要簽退嗎？')) return;
     b.id = 'go';
     doSubmit({ courseId: c.id, phase: c.phase, physical: c.type === '實體', outEl: 'out' + b.dataset.i, noCode: true });
   });
